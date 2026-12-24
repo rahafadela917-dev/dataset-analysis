@@ -33,3 +33,7 @@ print(fast_players[["Age", "APM"]].head())
 # New column: APM divided by hours per week, to compare speed with how much a player plays
 df["APM_per_hour"] = df["APM"] / df["HoursPerWeek"]
 print(df[["APM", "HoursPerWeek", "APM_per_hour"]].head())
+
+# Sort players by APM from highest to lowest and show the top 5
+top_players = df.sort_values("APM", ascending=False)
+print(top_players[["GameID", "LeagueIndex", "Age", "APM"]].head(5))
