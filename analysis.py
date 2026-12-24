@@ -7,3 +7,14 @@ print(df.head())
 print(df.shape)
 print(df.dtypes)
 print(df.isna().sum())
+
+# Age: filled with the median because it is not affected by very old or very young players
+df["Age"] = df["Age"].fillna(df["Age"].median())
+
+# HoursPerWeek: filled with the median because a few players play far more hours than the rest
+df["HoursPerWeek"] = df["HoursPerWeek"].fillna(df["HoursPerWeek"].median())
+
+# TotalHours: filled with the median because some values are very large and would pull the mean up
+df["TotalHours"] = df["TotalHours"].fillna(df["TotalHours"].median())
+
+print(df.isna().sum())
