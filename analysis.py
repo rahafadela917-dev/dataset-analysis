@@ -29,3 +29,7 @@ print(df.iloc[0:5, 0:3])
 fast_players = df[(df["Age"] > 25) & (df["APM"] > 100)]
 print(fast_players.shape)
 print(fast_players[["Age", "APM"]].head())
+
+# New column: APM divided by hours per week, to compare speed with how much a player plays
+df["APM_per_hour"] = df["APM"] / df["HoursPerWeek"]
+print(df[["APM", "HoursPerWeek", "APM_per_hour"]].head())
