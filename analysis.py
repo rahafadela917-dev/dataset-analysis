@@ -18,3 +18,9 @@ df["HoursPerWeek"] = df["HoursPerWeek"].fillna(df["HoursPerWeek"].median())
 df["TotalHours"] = df["TotalHours"].fillna(df["TotalHours"].median())
 
 print(df.isna().sum())
+
+# loc: select rows 0 to 4 and two columns by name
+print(df.loc[0:4, ["Age", "APM"]])
+
+# iloc: select the first 5 rows and the first 3 columns by position
+print(df.iloc[0:5, 0:3])
