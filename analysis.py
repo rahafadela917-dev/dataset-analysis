@@ -48,3 +48,13 @@ print("Mean:", apm.mean())
 print("Std:", apm.std())
 print("Max:", apm.max())
 print("Position of max:", apm.argmax())
+
+# Label players with APM above 150 as "fast" and the rest as "normal"
+labels = np.where(apm > 150, "fast", "normal")
+print(labels[:10])
+print("Fast players:", (labels == "fast").sum())
+
+# Normalize APM with broadcasting: subtract the mean and divide by the std
+apm_norm = (apm - apm.mean()) / apm.std()
+print(apm_norm[:5])
+print(apm_norm.mean(), apm_norm.std())
