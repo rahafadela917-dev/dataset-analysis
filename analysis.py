@@ -1,5 +1,5 @@
 import pandas as pd
-
+import numpy as np
 # The dataset marks missing values with "?"
 df = pd.read_csv("data/SkillCraft1_Dataset.csv", na_values="?")
 
@@ -41,3 +41,10 @@ print(top_players[["GameID", "LeagueIndex", "Age", "APM"]].head(5))
 # Group players by league level and calculate the mean APM and the number of players
 league_stats = df.groupby("LeagueIndex")["APM"].agg(["mean", "count"])
 print(league_stats)
+
+# Convert the APM column to a NumPy array and calculate basic statistics
+apm = df["APM"].to_numpy()
+print("Mean:", apm.mean())
+print("Std:", apm.std())
+print("Max:", apm.max())
+print("Position of max:", apm.argmax())
