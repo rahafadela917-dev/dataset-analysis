@@ -24,3 +24,8 @@ print(df.loc[0:4, ["Age", "APM"]])
 
 # iloc: select the first 5 rows and the first 3 columns by position
 print(df.iloc[0:5, 0:3])
+
+# Filter: players older than 25 whose APM is above 100
+fast_players = df[(df["Age"] > 25) & (df["APM"] > 100)]
+print(fast_players.shape)
+print(fast_players[["Age", "APM"]].head())
