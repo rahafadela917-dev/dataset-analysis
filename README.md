@@ -14,3 +14,6 @@ The dataset has 3,395 StarCraft 2 players and 20 columns. Age, HoursPerWeek and 
 
 ## Limitation
 Leagues 7 and 8 contain only 35 and 55 players, so their averages are less reliable than the averages of the other leagues.
+
+## About the columns
+APM means actions per minute, and LeagueIndex is the player's league level from 1 to 8.
