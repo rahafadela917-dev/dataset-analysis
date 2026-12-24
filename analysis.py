@@ -58,3 +58,7 @@ print("Fast players:", (labels == "fast").sum())
 apm_norm = (apm - apm.mean()) / apm.std()
 print(apm_norm[:5])
 print(apm_norm.mean(), apm_norm.std())
+
+# Pandas std is slightly larger because it divides by n-1 (ddof=1), while NumPy divides by n (ddof=0). With 3395 rows the difference is tiny.
+print("Pandas std:", df["APM"].std())
+print("NumPy std:", apm.std())
