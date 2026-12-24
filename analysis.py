@@ -37,3 +37,7 @@ print(df[["APM", "HoursPerWeek", "APM_per_hour"]].head())
 # Sort players by APM from highest to lowest and show the top 5
 top_players = df.sort_values("APM", ascending=False)
 print(top_players[["GameID", "LeagueIndex", "Age", "APM"]].head(5))
+
+# Group players by league level and calculate the mean APM and the number of players
+league_stats = df.groupby("LeagueIndex")["APM"].agg(["mean", "count"])
+print(league_stats)
